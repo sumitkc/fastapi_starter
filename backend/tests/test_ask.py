@@ -46,6 +46,28 @@ def test_ask_streams_text(client, fake_openai):
     assert fake_openai.calls[0]["messages"] == messages
 
 
+def test_ask_result_returns_json_with_usage(client):
+    reply = SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content="Paris."))],
+        usage=SimpleNamespace(prompt_tokens=1000, completion_tokens=500, total_tokens=1500),
+    )
+    fake = SimpleNamespace(
+        chat=SimpleNamespace(completions=SimpleNamespace(create=lambda **kw: reply))
+    )
+    client.app.dependency_overrides[get_openai_client] = lambda: fake
+
+    response = client.post(
+        "/ask/result", json={"messages": [{"role": "user", "content": "Capital of France?"}]}
+    )
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "answer": "Paris.",
+        "tokens_used": 1500,
+        "cost_usd": 0.00045,  # 1000*0.15/1M + 500*0.60/1M
+    }
+
+
 def test_ask_requires_messages(client, fake_openai):
     response = client.post("/ask", json={"messages": []})
 

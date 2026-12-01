@@ -95,9 +95,10 @@ Open http://localhost:3000 and start chatting.
 
 ### Run from VS Code
 
-[.vscode/launch.json](.vscode/launch.json) has three launch options, available from Run and Debug (Ctrl+Shift+D):
+[.vscode/launch.json](.vscode/launch.json) has four launch options, available from Run and Debug (Ctrl+Shift+D):
 
 - **Backend Debugger: FastAPI**: the API with the debugger attached
+- **Backend: OpenAI Connect Script**: runs `openai_connect.py` under the debugger to check your key
 - **Frontend: Next.js**: the Next.js dev server
 - **Full Stack: Backend + Frontend**: both at once
 

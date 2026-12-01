@@ -5,6 +5,13 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Frontend: Next.js",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "npm.cmd run dev",
+            "cwd": "${workspaceFolder}/frontend"
+        },
+        {
             "name": "Backend Debugger: FastAPI",
             "type": "debugpy",
             "request": "launch",
@@ -23,11 +30,14 @@
             "justMyCode": true
         },
         {
-            "name": "Frontend: Next.js",
-            "type": "node-terminal",
+            "name": "Backend: OpenAI Connect Test",
+            "type": "debugpy",
             "request": "launch",
-            "command": "npm.cmd run dev",
-            "cwd": "${workspaceFolder}/frontend"
+            "program": "${workspaceFolder}/backend/app/openai_connect.py",
+            "cwd": "${workspaceFolder}/backend",
+            "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
+            "console": "integratedTerminal",
+            "justMyCode": true
         }
     ],
     "compounds": [

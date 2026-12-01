@@ -10,3 +10,10 @@ class Message(BaseModel):
 
 class AskRequest(BaseModel):
     messages: list[Message] = Field(min_length=1)
+
+
+class AskResult(BaseModel):
+    answer: str
+    tokens_used: int
+    # None when the model has no known price in PRICING_PER_M_TOKENS
+    cost_usd: float | None
