@@ -19,7 +19,7 @@
             "cwd": "${workspaceFolder}/backend",
             "python": "${workspaceFolder}/backend/.venv/Scripts/python.exe",
             "args": [
-                "app.main:app",
+                "main:app",
                 "--reload",
                 "--host",
                 "127.0.0.1",

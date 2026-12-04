@@ -23,8 +23,8 @@ A ChatGPT-style chat app. A **FastAPI** backend streams replies from the OpenAI 
 ```
 fastapi_starter/
 ├── backend/
+│   ├── main.py                  # App factory (create_app), CORS, router setup
 │   ├── app/
-│   │   ├── main.py              # App factory (create_app), CORS, router setup
 │   │   ├── openai_connect.py    # Standalone script to check your OpenAI key
 │   │   ├── api/
 │   │   │   ├── deps.py          # OpenAI client dependency
@@ -76,7 +76,7 @@ OPENAI_API_KEY=sk-...
 Start the server:
 
 ```bash
-uvicorn app.main:app --reload
+uvicorn main:app --reload
 ```
 
 The API is now at http://127.0.0.1:8000 (interactive docs at http://127.0.0.1:8000/docs).
