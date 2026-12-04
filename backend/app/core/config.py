@@ -17,6 +17,8 @@ class Settings:
     cors_origins: list[str] = field(
         default_factory=lambda: os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
     )
+    # Optional regex for origins that change per deploy, e.g. Vercel preview URLs.
+    cors_origin_regex: str | None = field(default_factory=lambda: os.getenv("CORS_ORIGIN_REGEX") or None)
 
 
 settings = Settings()
