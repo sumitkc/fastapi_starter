@@ -53,8 +53,8 @@ def ask_result(body: AskRequest, client: OpenAI = Depends(get_openai_client)):
             ],
             response_format={"type": "json_object"},
         )
-    except OpenAIError:
-        logger.exception("OpenAI request failed")
+    except OpenAIError as exc:
+        logger.exception("OpenAI request failed: %s: %s", type(exc).__name__, exc)
         return AskResult(
             answer="Sorry, I couldn't find the answer at the moment.",
             tokens_used=0,
