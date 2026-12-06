@@ -19,6 +19,10 @@ class Settings:
     )
     # Optional regex for origins that change per deploy, e.g. Vercel preview URLs.
     cors_origin_regex: str | None = field(default_factory=lambda: os.getenv("CORS_ORIGIN_REGEX") or None)
+    
+    # OpenAI request timeout (seconds) and retry count; the SDK backs off between retries itself
+    openai_timeout: int = field(default_factory=lambda: int(os.getenv("OPENAI_TIMEOUT", "10")))
+    openai_max_retries: int = field(default_factory=lambda: int(os.getenv("OPENAI_MAX_RETRIES", "3")))
 
 
 settings = Settings()
