@@ -4,7 +4,7 @@ A ChatGPT-style chat app. A **FastAPI** backend streams replies from the OpenAI 
 
 ## Features
 
-- **Streaming replies:** `POST /ask` sends the model's answer back token by token as plain text, so the UI shows text as it is generated.
+- **Streaming replies:** `POST /ask/streaming` sends the model's answer back token by token as plain text, so the UI shows text as it is generated.
 - **Multi-turn conversations:** the full message history is sent with each request, so the model remembers earlier turns.
 - **ChatGPT-style UI:** dark theme, sidebar with chat history, "New chat" and delete, auto-growing input box, and a stop button to cancel a reply mid-stream.
 - **Local chat history:** conversations are saved in your browser's `localStorage`. Nothing is stored on the server.
@@ -42,7 +42,7 @@ fastapi_starter/
 │   ├── app/                     # layout.tsx, page.tsx, globals.css
 │   ├── components/              # Sidebar, Composer, Message
 │   ├── lib/
-│   │   ├── api.ts               # Streams the response from POST /ask
+│   │   ├── api.ts               # Streams the response from POST /ask/streaming
 │   │   ├── useChats.ts          # Chat state, localStorage, streaming logic
 │   │   └── types.ts
 │   └── .env.local.example       # NEXT_PUBLIC_API_URL
@@ -124,9 +124,9 @@ Open http://localhost:3000 and start chatting.
 | ------ | --------- | ---------------------------------------- |
 | GET    | `/`       | Hello World message                      |
 | GET    | `/health` | Health check with a UTC timestamp        |
-| POST   | `/ask`    | Stream a chat reply as plain text        |
+| POST   | `/ask/streaming` | Stream a chat reply as plain text        |
 
-### `POST /ask`
+### `POST /ask/streaming`
 
 Request body:
 
@@ -141,7 +141,7 @@ Request body:
 `role` is one of `system`, `user` or `assistant`, and at least one message is required. Try it from the command line (`-N` turns off curl's buffering so you see the stream):
 
 ```bash
-curl -N -X POST http://127.0.0.1:8000/ask \
+curl -N -X POST http://127.0.0.1:8000/ask/streaming \
   -H "Content-Type: application/json" \
   -d '{"messages":[{"role":"user","content":"What is the capital of France?"}]}'
 ```

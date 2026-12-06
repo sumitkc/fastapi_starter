@@ -5,12 +5,12 @@ interface ApiMessage {
   content: string;
 }
 
-/** POST the conversation to /ask and yield text chunks as they stream in. */
+/** POST the conversation to /ask/streaming and yield text chunks as they stream in. */
 export async function* streamAsk(
   messages: ApiMessage[],
   signal?: AbortSignal
 ): AsyncGenerator<string> {
-  const res = await fetch(`${API_URL}/ask`, {
+  const res = await fetch(`${API_URL}/ask/streaming`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ messages }),
